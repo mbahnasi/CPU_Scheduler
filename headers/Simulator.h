@@ -7,11 +7,11 @@ using namespace std ;
 
 class Simulator {
     vector<Process> generated_p ;
-    Policy * used_policy ;
+    unique_ptr<Policy> used_policy = make_unique<Policy>() ;
     vector<LogEntry> logs ;
     int time{} ;
     void allocate_to_CPU(Process &running, int &exec_start_time, int process_idx) ;
 public:
-    Simulator(Policy& used_policy, const vector<Process>& generated);
+    Simulator(unique_ptr<Policy> used_policy, const vector<Process>& generated);
     vector<LogEntry> run() ;
 };

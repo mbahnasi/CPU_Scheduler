@@ -4,13 +4,12 @@
 #include "Process.h"
 #include <bits/stdc++.h>
 using namespace std ;
-Simulator::Simulator(Policy &used_policy, const vector<Process> &generated) {
-    this->used_policy = &used_policy ;
+Simulator::Simulator(unique_ptr<Policy> used_policy, const vector<Process> &generated) {
+    this->used_policy = std::move(used_policy) ;// we move ownership of the policy to the simulator class
     this->generated_p = generated ;
-
 }
 
-vector<LogEntry> Simulator::allocate_to_CPU(Process& running, int &exec_start_time, int process_idx) {
+void Simulator::allocate_to_CPU(Process& running, int &exec_start_time, int process_idx) {
     int i = process_idx ;
     if (generated_p[i].get_arrival_time() <= time)
         used_policy->add(generated_p[i]), i ++ ;
@@ -26,7 +25,7 @@ vector<LogEntry> Simulator::allocate_to_CPU(Process& running, int &exec_start_ti
     time ++ ;
 }
 
-void Simulator::run() {
+vector<LogEntry> Simulator::run() {
     // generate the processes and put them in generated_p
 
     sort(generated_p.begin(), generated_p.end(),[&](Process a, Process b) {
