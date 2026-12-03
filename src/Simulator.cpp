@@ -4,11 +4,15 @@
 #include "Process.h"
 #include <bits/stdc++.h>
 using namespace std ;
-Simulator::Simulator(unique_ptr<Policy> used_policy, const vector<Process> &generated) {
+Simulator::Simulator() {
+
+}
+void Simulator::prepare_sim(unique_ptr<Policy> used_policy, const vector<Process> &generated) {
     this->used_policy = std::move(used_policy) ;// we move ownership of the policy to the simulator class
     this->generated_p = generated ;
+    time  =0 ;
+    logs.clear() ;
 }
-
 void Simulator::allocate_to_CPU(Process& running, int &exec_start_time, int process_idx) {
     int i = process_idx ;
     if (generated_p[i].get_arrival_time() <= time)

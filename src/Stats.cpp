@@ -1,0 +1,41 @@
+#include "Stats.h"
+
+Stats::Stats() {
+}
+
+void Stats::prepare_stats(vector<LogEntry> &entries, vector<Process> &processes) {
+    this->log_entries = entries;
+    this->generated_processes = processes;
+    this->tracked_processes.clear() ;
+    this->avg_waiting = 0 ;
+}
+
+void Stats::Track_processes() {
+    this->tracked_processes.assign(generated_processes.size(), {}) ;
+
+    for (auto & p : generated_processes) {
+        tracked_processes[p.get_pid()] = {p.get_arrival_time(), p.get_burst_time()} ;
+    }
+
+    for (auto ent : log_entries) {
+        auto & cur_process = tracked_processes[ent.get_pid()] ;
+        cur_process.finish_time = max(cur_process.finish_time ,  ent.get_end()) ;
+    }
+    // arrival time, burst time and finish time are all consistent now
+}
+
+void Stats::calc_stats() {
+    // calculate any needed avg stat
+    double wait = 0 ;
+    for (auto [arrive, burst, finish] : tracked_processes) {
+        wait+= finish - burst - arrive ;
+    }
+    this->avg_waiting = wait / tracked_processes.size();
+}
+int Stats::get_avg_waiting_time() const {
+    return avg_waiting ;
+}
+
+vector<LogEntry> Stats::get_gnatt_logs() {
+    return this-> log_entries; // to the renderer
+}

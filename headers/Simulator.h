@@ -12,6 +12,7 @@ class Simulator {
     int time{} ;
     void allocate_to_CPU(Process &running, int &exec_start_time, int process_idx) ;
 public:
-    Simulator(unique_ptr<Policy> used_policy, const vector<Process>& generated);
+    Simulator();
     vector<LogEntry> run() ;
+    void prepare_sim(unique_ptr<Policy> used_policy, const vector<Process> &generated) ;
 };
