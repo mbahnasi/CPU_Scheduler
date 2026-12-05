@@ -3,10 +3,12 @@ project(CPU_Scheduler)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(CPU_Scheduler main.cpp
+add_executable(CPU_Scheduler
+        src/main.cpp
         headers/Process.h
         src/Process.cpp
         headers/Policy.h
+        headers/Simulator.h
 
 )
 
