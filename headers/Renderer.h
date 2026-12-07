@@ -8,6 +8,6 @@ class Renderer {
 private:
 public:
     Renderer() ;
-    void draw_gnatt(const vector<LogEntry> & logs_);
+    static void draw_gnatt(const vector<LogEntry> & logs_);
     static void out_avg_waiting_time(const double a_w_t);
 };
