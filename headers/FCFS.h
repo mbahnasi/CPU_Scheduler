@@ -5,7 +5,7 @@
 using namespace std ;
 
 
-class FCFS : Policy {
+class FCFS : public Policy {
 private:
     queue<Process> p_queue ;
 public:
