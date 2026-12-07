@@ -6,14 +6,14 @@ LogEntry::LogEntry(const int pid, const int start, const int end) {
     this->end = end ;
 }
 
-int LogEntry::get_pid() {
+int LogEntry::get_pid() const {
     return pid ;
 }
 
-int LogEntry::get_start() {
+int LogEntry::get_start() const {
     return start ;
 }
 
-int LogEntry::get_end() {
+int LogEntry::get_end() const {
     return end ;
 }
