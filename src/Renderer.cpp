@@ -8,22 +8,29 @@ void Renderer::draw_gnatt(const vector<LogEntry>& logs_) {
     // time:  1       5         10      12      14
     // graph: |_______|_________|       |_______|
     // pids:    5       1         -1      2
+    cout << "Gnatt Chart of workloads : \n" ;
     string time = "time:  " ;
     string graph= "graph: " ;
     string pids = "pids:  " ;
     for (auto _ : logs_) {
         int st = _.get_start() , end = _.get_end(), pid = _.get_pid() ;
 
-        time += st - '0' ;
+        time += to_string(st) ;
         graph+= '|' ;
-        pids += ' ' + (_.get_pid() - '0') ;
+        pids += to_string(pid) ;
+        if (pid == -1 || pid > 9)
+            time += ' ' , graph+= ' ' ;
+        if (st > 9 )
+            graph +='_' ,pids += ' ' ;
         for (int i = st ;i<end ;i++) {
             time += ' ';
             graph += (pid == -1 ?' ' : '_' );
             pids += ' ' ;
         }
-        cout << time << '\n' << graph << '\n' << pids<<<'\n' ;
     }
+    graph += '|' ;
+    time += to_string(logs_.back().get_end()) ;
+    cout << time << '\n' << graph << '\n' << pids <<'\n' ;
     cout << '\n' ;
 }
 
