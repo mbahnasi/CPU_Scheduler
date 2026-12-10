@@ -13,9 +13,8 @@ void Simulator::prepare_sim(unique_ptr<Policy> used_policy, const vector<Process
     time  =0 ;
     logs.clear() ;
 }
-void Simulator::allocate_to_CPU(Process& running, int &exec_start_time, int process_idx) {
-    int i = process_idx ;
-    if (generated_p[i].get_arrival_time() <= time)
+void Simulator::allocate_to_CPU(Process& running, int &exec_start_time, int & i) {;
+    if (i < generated_p.size()&&generated_p[i].get_arrival_time() <= time)
         used_policy->add(generated_p[i]), i ++ ;
 
     Process next = used_policy->next(running, exec_start_time, time) ;
@@ -44,12 +43,13 @@ vector<LogEntry> Simulator::run() {
     for ( ;i < sz ;) {
 
         allocate_to_CPU(running, exec_start_time, i) ;
+
     }
 
 
     while (!(used_policy->empty() && running.get_pid() == -1)) {
 
-        allocate_to_CPU(running, exec_start_time, 0) ;
+        allocate_to_CPU(running, exec_start_time, i) ;
 
     }
 
