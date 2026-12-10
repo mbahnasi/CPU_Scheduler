@@ -8,6 +8,7 @@ void Stats::prepare_stats(vector<LogEntry> &entries, vector<Process> &processes)
     this->generated_processes = processes;
     this->tracked_processes.clear() ;
     this->avg_waiting = 0 ;
+    Track_processes() ;
 }
 
 void Stats::Track_processes() {
@@ -18,10 +19,13 @@ void Stats::Track_processes() {
     }
 
     for (auto ent : log_entries) {
-        auto & cur_process = tracked_processes[ent.get_pid()] ;
+        int pid = ent.get_pid() ;
+        if (pid == -1) continue;
+        auto & cur_process = tracked_processes[pid] ;
         cur_process.finish_time = max(cur_process.finish_time ,  ent.get_end()) ;
     }
     // arrival time, burst time and finish time are all consistent now
+    calc_stats() ;
 }
 
 void Stats::calc_stats() {
