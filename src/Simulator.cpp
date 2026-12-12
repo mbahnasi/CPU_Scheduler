@@ -14,7 +14,7 @@ void Simulator::prepare_sim(unique_ptr<Policy> used_policy, const vector<Process
     logs.clear() ;
 }
 void Simulator::allocate_to_CPU(Process& running, int &exec_start_time, int & i) {;
-    if (i < generated_p.size()&&generated_p[i].get_arrival_time() <= time)
+    while (i < generated_p.size()&&generated_p[i].get_arrival_time() <= time)
         used_policy->add(generated_p[i]), i ++ ;
 
     Process next = used_policy->next(running, exec_start_time, time) ;

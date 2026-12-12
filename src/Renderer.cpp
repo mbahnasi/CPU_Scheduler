@@ -12,6 +12,10 @@ void Renderer::draw_gnatt(const vector<LogEntry>& logs_) {
     string time = "time:  " ;
     string graph= "graph: " ;
     string pids = "pids:  " ;
+    if (logs_.empty()) {
+        time+= to_string(0) ;
+        pids+= to_string(-1) ;
+    }
     for (auto _ : logs_) {
         int st = _.get_start() , end = _.get_end(), pid = _.get_pid() ;
 
@@ -29,7 +33,7 @@ void Renderer::draw_gnatt(const vector<LogEntry>& logs_) {
         }
     }
     graph += '|' ;
-    time += to_string(logs_.back().get_end()) ;
+    if (!logs_.empty()) time += to_string(logs_.back().get_end()) ;
     cout << time << '\n' << graph << '\n' << pids <<'\n' ;
     cout << '\n' ;
 }

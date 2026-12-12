@@ -36,7 +36,7 @@ void Stats::calc_stats() {
     }
     this->avg_waiting = wait / tracked_processes.size();
 }
-int Stats::get_avg_waiting_time() const {
+double Stats::get_avg_waiting_time() const {
     return avg_waiting ;
 }
 

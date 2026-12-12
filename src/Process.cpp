@@ -16,19 +16,23 @@ Process::Process() {
     this->burst_time = -1 ;
 }
 
-int Process::get_pid() {
+void Process::reset_pid_cnt() {
+    cur_id =0 ;
+}
+
+int Process::get_pid() const {
     return pid ;
 }
 
-int Process::get_arrival_time()  {
+int Process::get_arrival_time() const  {
     return arrival_time ;
 }
 
-int Process::get_burst_time() {
+int Process::get_burst_time() const {
     return burst_time ;
 }
 
-int Process::get_rem_time() {
+int Process::get_rem_time() const {
     return rem_time ;
 }
 
