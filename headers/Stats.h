@@ -28,5 +28,5 @@ public:
     Stats();
     void prepare_stats(vector<LogEntry> & entries, vector<Process> & processes) ;
     vector<LogEntry> get_gnatt_logs() ;
-    int get_avg_waiting_time() const;
+    double get_avg_waiting_time() const;
 };
