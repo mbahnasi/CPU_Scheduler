@@ -34,12 +34,12 @@ void Stats::calc_stats() {
     for (auto [arrive, burst, finish] : tracked_processes) {
         wait+= finish - burst - arrive ;
     }
-    this->avg_waiting = wait / tracked_processes.size();
+    if (!tracked_processes.empty())this->avg_waiting = wait / (int)tracked_processes.size();
 }
 double Stats::get_avg_waiting_time() const {
     return avg_waiting ;
 }
 
-vector<LogEntry> Stats::get_gnatt_logs() {
+vector<LogEntry> Stats::get_gantt_logs() {
     return this-> log_entries; // to the renderer
 }
