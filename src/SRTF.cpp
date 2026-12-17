@@ -1,15 +1,15 @@
-#include "SJF.h"
+#include "SRTF.h"
 
 
-void SJF::add(Process p) {
+void SRTF::add(Process p) {
     p_queue.emplace(p);
 }
 
-bool SJF::empty() {
+bool SRTF::empty() {
     return p_queue.empty();
 }
 
-Process SJF::next(Process cur, int exec_start_time, int cur_time) {
+Process SRTF::next(Process cur, int exec_start_time, int cur_time) {
     int old_rem = cur.get_rem_time();
     int new_rem = old_rem - (cur_time - exec_start_time), pid = cur.get_pid();
     Process p = cur;

@@ -4,7 +4,7 @@
 #include <queue>
 #include <vector>
 using std::vector;
-class SJF : public Policy{
+class SRTF : public Policy{
 private:
 
     struct cmp {

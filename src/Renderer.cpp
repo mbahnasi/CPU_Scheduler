@@ -60,8 +60,8 @@ void Renderer::out_workload(const vector<Process> workload) {
         int digit_cnt_pid = std::to_string(pid).size();
         int digit_cnt_arrival = std::to_string(arrival).size();
         organize_out(p.get_pid(), 7 + digit_cnt_pid -1);
-        organize_out(p.get_arrival_time(), 15 - digit_cnt_arrival +1);
-        organize_out(p.get_burst_time(), 0);
+        organize_out(arrival, 15 - digit_cnt_arrival +1);
+        organize_out(burst, 0);
         std::cout << '\n' ;
     }
 

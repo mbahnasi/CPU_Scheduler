@@ -2,7 +2,7 @@
 #include "Process.h"
 #include "Policy.h"
 #include "FCFS.h"
-#include "SJF.h"
+#include "SRTF.h"
 #include "LogEntry.h"
 #include "Simulator.h"
 #include "Stats.h"
@@ -10,7 +10,7 @@
 #include "RR.h"
 #include "ProcessGenerator.h"
 using namespace std;
-string names[3] = {"FCFS", "SJF", "RR"};
+string names[3] = {"FCFS", "SRTF", "RR"};
 static void list_policies() {
     for (int i =0 ;i< 3 ;i++)
         cout << i+1 << "- " << names[i] << '\n';
@@ -20,7 +20,7 @@ unique_ptr<Policy> factory(int policy_id) {
     if (policy_id == 1)
         policy = make_unique<FCFS>();
     if (policy_id == 2)
-        policy = make_unique<SJF>();
+        policy = make_unique<SRTF>();
     if (policy_id == 3) {
         int quanta ;
         cout << "Enter needed Quantum time.\n" ;
@@ -44,7 +44,6 @@ void handle_run(int policy_id, vector<Process> &workload) {
 
     // output stats
 
-    Renderer render;
     Renderer::draw_gantt(stats.get_gantt_logs()) ;
     Renderer::out_avg_waiting_time(stats.get_avg_waiting_time()) ;
 
@@ -62,7 +61,7 @@ static void core() {
     cout << "How many policies do you want to try?\n" ;
     auto input_correct =[]() {
         int n ;cin>> n;
-        while(n < 1 && n>3) {
+        while(n <1 || n>3) {
             cout << "This isn't valid.\n Please enter a number from 1 to 3.\n" ;
             cin >> n ;
         }
