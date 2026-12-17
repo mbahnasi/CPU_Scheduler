@@ -1,6 +1,6 @@
 #include "Renderer.h"
 
-Renderer::Renderer() {}
+Renderer::Renderer() = default;
 
 
 void Renderer::draw_gantt(const vector<LogEntry>& logs_) {
@@ -8,7 +8,7 @@ void Renderer::draw_gantt(const vector<LogEntry>& logs_) {
     // time:  1       5         10      12      14
     // graph: |_______|_________|       |_______|
     // pids:    5       1         -1      2
-    cout << "Gnatt Chart of workloads : \n" ;
+    cout << "Gantt Chart of workloads : \n" ;
     string time = "time:  " ;
     string graph= "graph: " ;
     string pids = "pids:  " ;
