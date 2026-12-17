@@ -1,6 +1,4 @@
-#include <bits/stdc++.h>
 #include "Process.h"
-#include "Policy.h"
 #include "FCFS.h"
 
 bool FCFS::empty() {
