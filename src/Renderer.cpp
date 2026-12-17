@@ -3,7 +3,7 @@
 Renderer::Renderer() {}
 
 
-void Renderer::draw_gnatt(const vector<LogEntry>& logs_) {
+void Renderer::draw_gantt(const vector<LogEntry>& logs_) {
     // output like this :
     // time:  1       5         10      12      14
     // graph: |_______|_________|       |_______|
