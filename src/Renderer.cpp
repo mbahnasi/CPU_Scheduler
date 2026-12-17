@@ -1,5 +1,7 @@
 #include "Renderer.h"
-
+#include <iostream>
+#include <string>
+using std::string ;
 Renderer::Renderer() = default;
 
 
@@ -8,20 +10,20 @@ void Renderer::draw_gantt(const vector<LogEntry>& logs_) {
     // time:  1       5         10      12      14
     // graph: |_______|_________|       |_______|
     // pids:    5       1         -1      2
-    cout << "Gantt Chart of workloads : \n" ;
+    std::cout << "Gantt Chart of workloads : \n" ;
     string time = "time:  " ;
     string graph= "graph: " ;
     string pids = "pids:  " ;
     if (logs_.empty()) {
-        time+= to_string(0) ;
-        pids+= to_string(-1) ;
+        time+= std::to_string(0) ;
+        pids+= std::to_string(-1) ;
     }
     for (auto _ : logs_) {
         int st = _.get_start() , end = _.get_end(), pid = _.get_pid() ;
 
-        time += to_string(st) ;
+        time += std::to_string(st) ;
         graph+= '|' ;
-        pids += to_string(pid) ;
+        pids += std::to_string(pid) ;
         if (pid == -1 || pid > 9)
             time += ' ' , graph+= ' ' ;
         if (st > 9 )
@@ -33,12 +35,12 @@ void Renderer::draw_gantt(const vector<LogEntry>& logs_) {
         }
     }
     graph += '|' ;
-    if (!logs_.empty()) time += to_string(logs_.back().get_end()) ;
-    cout << time << '\n' << graph << '\n' << pids <<'\n' ;
-    cout << '\n' ;
+    if (!logs_.empty()) time += std::to_string(logs_.back().get_end()) ;
+    std::cout << time << '\n' << graph << '\n' << pids <<'\n' ;
+    std::cout << '\n' ;
 }
 
 void Renderer::out_avg_waiting_time(const double a_w_t) {
-    cout << "Avg Waiting time = ";
-    cout << a_w_t << '\n' ;
+    std::cout << "Avg Waiting time = ";
+    std::cout << a_w_t << '\n' ;
 }

@@ -1,8 +1,8 @@
 # pragma once
-#include <bits/stdc++.h>
-#include "Process.h"
+#include <vector>
 #include "LogEntry.h"
-using namespace std;
+using std::vector;
+
 
 class Renderer {
 private:
