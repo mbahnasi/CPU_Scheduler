@@ -42,5 +42,27 @@ void Renderer::draw_gantt(const vector<LogEntry>& logs_) {
 
 void Renderer::out_avg_waiting_time(const double a_w_t) {
     std::cout << "Avg Waiting time = ";
-    std::cout << a_w_t << '\n' ;
+    std::cout << a_w_t << "\n\n" ;
+}
+
+void Renderer::out_workload(const vector<Process> workload) {
+
+    auto organize_out= [](const auto & x, int space) {
+      std::cout << x ;
+        for (int i = 0 ;i<space;i++) std::cout << ' ';
+    };
+    organize_out("Id", 5);
+    organize_out("Arrival time", 5);
+    organize_out("Burst time", 5);
+    std::cout <<'\n' ;
+    for (auto p : workload) {
+        int pid = p.get_pid(); int arrival = p.get_arrival_time(); int burst = p.get_burst_time();
+        int digit_cnt_pid = std::to_string(pid).size();
+        int digit_cnt_arrival = std::to_string(arrival).size();
+        organize_out(p.get_pid(), 7 + digit_cnt_pid -1);
+        organize_out(p.get_arrival_time(), 15 - digit_cnt_arrival +1);
+        organize_out(p.get_burst_time(), 0);
+        std::cout << '\n' ;
+    }
+
 }
