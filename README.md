@@ -24,7 +24,14 @@ The simulation applies three scheduling algorithms:
 ## Build
 * clone the repo.
 * move to the cloned folder.
-* run ```bash
-cmake -B build``` 
-* run ```cmake --build build```
-* run ```./build/CPU_Scheduler```
+
+```bash
+cmake -B build
+``` 
+
+```bash
+cmake --build build
+```
+```bash
+./build/CPU_Scheduler
+```
