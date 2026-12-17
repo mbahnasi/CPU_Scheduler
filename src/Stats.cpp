@@ -1,9 +1,8 @@
 #include "Stats.h"
 
-Stats::Stats() {
-}
+Stats::Stats() = default;
 
-void Stats::prepare_stats(vector<LogEntry> &entries, vector<Process> &processes) {
+void Stats::prepare_stats(const vector<LogEntry> &entries, vector<Process> &processes) {
     this->log_entries = entries;
     this->generated_processes = processes;
     this->tracked_processes.clear() ;
@@ -22,7 +21,7 @@ void Stats::Track_processes() {
         int pid = ent.get_pid() ;
         if (pid == -1) continue;
         auto & cur_process = tracked_processes[pid] ;
-        cur_process.finish_time = max(cur_process.finish_time ,  ent.get_end()) ;
+        cur_process.finish_time = std::max(cur_process.finish_time ,  ent.get_end()) ;
     }
     // arrival time, burst time and finish time are all consistent now
     calc_stats() ;

@@ -2,12 +2,10 @@
 #include  "Policy.h"
 #include "LogEntry.h"
 #include "Process.h"
-#include <bits/stdc++.h>
-using namespace std ;
-Simulator::Simulator() {
+#include <algorithm>
 
-}
-void Simulator::prepare_sim(unique_ptr<Policy> used_policy, const vector<Process> &generated) {
+Simulator::Simulator() = default;
+void Simulator::prepare_sim(std::unique_ptr<Policy> used_policy, const vector<Process> &generated) {
     this->used_policy = std::move(used_policy) ;// we move ownership of the policy to the simulator class
     this->generated_p = generated ;
     time  =0 ;
@@ -31,7 +29,7 @@ void Simulator::allocate_to_CPU(Process& running, int &exec_start_time, int & i)
 vector<LogEntry> Simulator::run() {
     // generate the processes and put them in generated_p
 
-    sort(generated_p.begin(), generated_p.end(),[&](Process a, Process b) {
+    std::sort(generated_p.begin(), generated_p.end(),[&](Process a, Process b) {
         return a.get_arrival_time() < b.get_arrival_time() ;
     }) ;
 

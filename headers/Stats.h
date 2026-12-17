@@ -1,8 +1,8 @@
 #pragma once
 #include "Process.h"
 #include "LogEntry.h"
-#include<bits/stdc++.h>
-using namespace std;
+#include <vector>
+using std::vector ;
 // calculates a gnatt chart , avg waiting time for processes
 // takes the Log made through CPU run
 struct ProcessTrack {
@@ -26,7 +26,7 @@ private:
     // in the future add response time, turnaround time
 public:
     Stats();
-    void prepare_stats(vector<LogEntry> & entries, vector<Process> & processes) ;
+    void prepare_stats(const vector<LogEntry> & entries, vector<Process> & processes) ;
     vector<LogEntry> get_gantt_logs() ;
     double get_avg_waiting_time() const;
 };
